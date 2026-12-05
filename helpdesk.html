@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk | UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="timetable.html">Timetable</a></li>
+        <li><a href="rules.html">Exam Rules</a></li>
+        <li><a href="helpdesk.html" aria-current="page">Help Desk</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Send us your enquiry</h2>
+      <p>Fields marked <span class="req">*</span> must be filled in.</p>
+
+      <form id="enquiry-form" action="#" method="post">
+
+        <label for="fullname">Full name <span class="req">*</span></label>
+        <input type="text" id="fullname" name="fullname" required autocomplete="name">
+
+        <label for="email">Email address <span class="req">*</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+
+        <label for="phone">Telephone <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" required
+               pattern="(\+256|0)7[0-9]{8}"
+               title="Use a Ugandan mobile number such as 0772123456 or +256772123456"
+               placeholder="0772123456" autocomplete="tel">
+
+        <!--
+          UACE INDEX NUMBER PATTERN: U[0-9]{4}/[0-9]{3}
+          - "U"          : the number must start with a capital letter U (for Uganda)
+          - [0-9]{4}     : then exactly four digits (the school or centre number)
+          - "/"          : then a forward slash
+          - [0-9]{3}     : then exactly three digits (the candidate's own number)
+          Valid example: U0123/456     Invalid examples: u0123/456, U123/456, U0123-456
+        -->
+        <label for="index">UACE index number <span class="req">*</span></label>
+        <input type="text" id="index" name="index" required
+               pattern="U[0-9]{4}/[0-9]{3}"
+               title="Start with U, then 4 digits, a slash, then 3 digits. Example: U0123/456"
+               placeholder="U0123/456">
+        <p class="hint">Format: U, four digits, a slash, three digits (for example U0123/456).</p>
+
+        <label for="district">District <span class="req">*</span></label>
+        <select id="district" name="district" required>
+          <option value="">Choose your district</option>
+          <option value="kampala">Kampala</option>
+          <option value="wakiso">Wakiso</option>
+          <option value="gulu">Gulu</option>
+          <option value="mbarara">Mbarara</option>
+          <option value="mbale">Mbale</option>
+          <option value="jinja">Jinja</option>
+          <option value="arua">Arua</option>
+        </select>
+
+        <fieldset>
+          <legend>Who is asking? <span class="req">*</span></legend>
+          <label><input type="radio" name="asker" value="candidate" required> Candidate</label>
+          <label><input type="radio" name="asker" value="parent"> Parent</label>
+          <label><input type="radio" name="asker" value="school"> School</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Topic of the enquiry (tick all that apply)</legend>
+          <label><input type="checkbox" name="topic" value="dates"> Paper dates</label>
+          <label><input type="checkbox" name="topic" value="items"> What to carry</label>
+          <label><input type="checkbox" name="topic" value="malpractice"> Report malpractice</label>
+          <label><input type="checkbox" name="topic" value="other"> Other</label>
+        </fieldset>
+
+        <label for="message">Your message <span class="req">*</span></label>
+        <textarea id="message" name="message" rows="6" required minlength="10" maxlength="500"></textarea>
+
+        <div class="button-row">
+          <button type="submit">Submit enquiry</button>
+          <button type="button" class="secondary"
+                  onclick="window.open('https://uneb.ac.ug', '_blank', 'noopener')">UNEB SITE</button>
+        </div>
+
+        <p id="form-status" role="status" hidden></p>
+      </form>
+
+      <p class="note">
+        Prototype note: a static website cannot store enquiries. In the real portal this form would send its
+        data to a server or a form service. Here the page only shows a confirmation message.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p><strong>UNEB UACE 2026 Candidate Support Portal</strong></p>
+      <address>
+        <p>Physical address: Uganda National Examinations Board, Ntinda, Kampala, Uganda</p>
+        <p>Postal address: P.O. Box 7066, Kampala</p>
+        <p>Telephone: <a href="tel:+256702131203">+256 702131203</a>  &nbsp;|&nbsp;
+           Email: <a href="mailto:info@uneb.ac.ug">info@uneb.ac.ug</a></p>
+      </address>
+      <p>&copy; 2026 Uganda National Examinations Board. All rights reserved.</p>
+      <p class="note" style="color:#c9d4df">Student prototype for coursework. This is not the official UNEB website.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Shows a confirmation instead of posting to a server (a static site has none).
+    // The browser has already checked the required fields and patterns before this runs.
+    document.getElementById('enquiry-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var status = document.getElementById('form-status');
+      status.textContent = 'Thank you, ' + document.getElementById('fullname').value +
+        '. Your enquiry has been received (prototype).';
+      status.hidden = false;
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
